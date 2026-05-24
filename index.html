@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha Yard — Real-Time AI Intelligence for Modern Shipyards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0D1525;
+    --navy-2:  #111d32;
+    --navy-3:  #162040;
+    --blue:    #1C6BDE;
+    --blue-lt: #3A8BFF;
+    --white:   #F0F4FF;
+    --muted:   #7A90B8;
+    --border:  rgba(28,107,222,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 60px;
+    background: linear-gradient(to bottom, rgba(13,21,37,0.97) 0%, transparent 100%);
+    backdrop-filter: blur(6px);
+  }
+  nav img.logo { height: 40px; }
+  .nav-cta {
+    display: inline-block;
+    padding: 10px 28px;
+    border: 1px solid var(--blue);
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 20px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover { background: var(--blue); color: #fff; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+    padding-bottom: 60px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(28,107,222,0.12) 0%, transparent 55%),
+      var(--navy);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(28,107,222,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28,107,222,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 60% 50%, black 0%, transparent 75%);
+  }
+
+  .scan-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--blue-lt) 40%, rgba(58,139,255,0.3) 70%, transparent 100%);
+    animation: scanMove 5s ease-in-out infinite;
+    opacity: 0.5;
+  }
+  @keyframes scanMove {
+    0%   { top: 20%; opacity: 0; }
+    10%  { opacity: 0.5; }
+    50%  { top: 70%; opacity: 0.5; }
+    90%  { opacity: 0.3; }
+    100% { top: 20%; opacity: 0; }
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: flex-end;
+    gap: 60px;
+    padding: 140px 60px 0;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding-bottom: 20px;
+  }
+
+  .hero-image {
+    position: relative; z-index: 2;
+    border: 1px solid var(--border);
+    border-radius: 2px 2px 0 0;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(28,107,222,0.18), 0 0 160px rgba(28,107,222,0.08);
+    max-height: 70vh;
+  }
+  .hero-image img { width: 100%; display: block; object-fit: cover; object-position: top; max-height: 70vh; }
+
+  .hero-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue-lt);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 1px;
+    background: var(--blue-lt);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    color: #fff;
+  }
+  h1 em { font-style: normal; color: var(--blue-lt); }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.75;
+    margin-bottom: 44px;
+  }
+
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 36px;
+    background: var(--blue);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: var(--blue-lt); transform: translateY(-1px); }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  /* ── PROBLEM STRIP ── */
+  .problem-strip {
+    background: var(--navy-2);
+    padding: 72px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr 1px 1fr;
+    gap: 0;
+    align-items: start;
+  }
+  .problem-item { padding: 0 48px; }
+  .problem-item:first-child { padding-left: 0; }
+  .problem-item:last-child  { padding-right: 0; }
+  .problem-divider { width: 1px; background: var(--border); align-self: stretch; min-height: 100px; }
+  .problem-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue-lt);
+    margin-bottom: 12px;
+  }
+  .problem-text { font-size: 16px; color: var(--muted); line-height: 1.7; }
+  .problem-text strong { color: var(--white); font-weight: 400; }
+
+  /* ── DIAGRAM SECTION ── */
+  .diagram-section {
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .diagram-copy h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(30px, 3.5vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .diagram-copy h2 span { color: var(--blue-lt); }
+  .diagram-copy p { font-size: 17px; color: var(--muted); line-height: 1.8; margin-bottom: 20px; }
+  .diagram-copy p strong { color: var(--white); font-weight: 400; }
+  .diagram-image {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(28,107,222,0.12), 0 0 120px rgba(28,107,222,0.06);
+  }
+  .diagram-image img { width: 100%; display: block; }
+
+  /* ── PILLARS ── */
+  .pillars-section { background: var(--navy-2); padding: 100px 60px; }
+  .pillars-header { text-align: center; max-width: 640px; margin: 0 auto 72px; }
+  .pillars-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .pillars-header p { font-size: 16px; color: var(--muted); }
+  .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; max-width: 1200px; margin: 0 auto; }
+  .pillar {
+    background: var(--navy-3);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .pillar::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .pillar:hover { transform: translateY(-3px); }
+  .pillar:hover::before { opacity: 1; }
+  .pillar-icon { width: 44px; height: 44px; margin-bottom: 28px; color: var(--blue-lt); }
+  .pillar h3 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 14px; line-height: 1.3; }
+  .pillar p { font-size: 15px; color: var(--muted); line-height: 1.75; }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    padding: 140px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(28,107,222,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .cta-section h2 em { font-style: normal; color: var(--blue-lt); }
+  .cta-section p { font-size: 18px; color: var(--muted); margin-bottom: 48px; max-width: 460px; margin-left: auto; margin-right: auto; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  footer img { height: 28px; opacity: 0.6; }
+  footer p { font-size: 13px; color: var(--muted); }
+
+  /* ── FADE-IN ── */
+  .fade-up { opacity: 1; transform: translateY(0); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .js-loaded .fade-up { opacity: 0; transform: translateY(28px); }
+  .js-loaded .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .hero-inner { grid-template-columns: 1fr; padding: 0 24px; gap: 40px; }
+    .hero-image { display: none; }
+    .problem-strip { grid-template-columns: 1fr; padding: 48px 24px; gap: 32px; }
+    .problem-divider { display: none; }
+    .problem-item { padding: 0; }
+    .diagram-section { grid-template-columns: 1fr; padding: 72px 24px; gap: 48px; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .pillars-section { padding: 72px 24px; }
+    .cta-section { padding: 90px 24px; }
+    footer { flex-direction: column; gap: 16px; padding: 24px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <img class="logo" src="images/logo.png" alt="Alpha Yard">
+  <a class="nav-cta" href="mailto:uri@alphayard.ai">Book a Demo</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="scan-line"></div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Real-Time AI Intelligence for Modern Shipyards</div>
+      <h1><em>Built</em> as designed.<br><em>Delivered</em> as promised.</h1>
+      <p class="hero-sub">Alpha Yard connects the physical reality of every hull under construction to everything the program knows — in real time.</p>
+      <a class="hero-cta" href="mailto:uri@alphayard.ai">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Book a Demo
+      </a>
+    </div>
+    <div class="hero-image">
+      <img src="images/diagram.png" alt="As-Designed vs As-Built — Digital Twin Sync">
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROBLEM STRIP -->
+<div class="problem-strip">
+  <div class="problem-item fade-up">
+    <div class="problem-label">The Reality</div>
+    <p class="problem-text"><strong>Ships are built in the physical world.</strong> Programs are managed in the digital one. Today, those two worlds barely speak to each other.</p>
+  </div>
+  <div class="problem-divider"></div>
+  <div class="problem-item fade-up" style="transition-delay:0.1s">
+    <div class="problem-label">The Cost</div>
+    <p class="problem-text">Deviations go undetected for weeks. Rework compounds across blocks. By the time an error surfaces, <strong>the damage is already permanent.</strong></p>
+  </div>
+  <div class="problem-divider"></div>
+  <div class="problem-item fade-up" style="transition-delay:0.2s">
+    <div class="problem-label">The Opportunity</div>
+    <p class="problem-text">Modern warships and commercial vessels are too complex — and too consequential — <strong>to manage on assumptions.</strong> Programs deserve ground truth.</p>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- DIAGRAM SECTION -->
+<div class="diagram-section">
+  <div class="diagram-copy fade-up">
+    <h2>What was <span>designed</span><br>meets what was <span>built.</span></h2>
+    <p>Alpha Yard captures the physical state of a vessel under construction and maps it — precisely, continuously — against the engineering record. Deviations are identified before they become irreversible.</p>
+    <p>The result is a living intelligence layer that <strong>knows where the program stands</strong>, not where it was planned to be.</p>
+  </div>
+  <div class="diagram-image fade-up" style="transition-delay:0.15s">
+    <img src="images/diagram.png" alt="As-Designed vs As-Built — Digital Twin Sync">
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- PILLARS -->
+<section class="pillars-section">
+  <div class="pillars-header fade-up">
+    <h2>Why programs choose Alpha Yard</h2>
+    <p>From the first steel cut to delivery — and compounding with every subsequent hull.</p>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar fade-up">
+      <svg class="pillar-icon" viewBox="0 0 44 44" fill="none">
+        <circle cx="22" cy="22" r="14" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="22" cy="22" r="4" fill="currentColor"/>
+        <path d="M8 22h4M32 22h4M22 8v4M22 32v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <h3>Eliminate Rework</h3>
+      <p>Deviations between design intent and physical construction are caught in near real-time — not during final inspection, and not after costly downstream work has already been completed.</p>
+    </div>
+    <div class="pillar fade-up" style="transition-delay:0.1s">
+      <svg class="pillar-icon" viewBox="0 0 44 44" fill="none">
+        <rect x="6" y="10" width="32" height="24" rx="1" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M14 22l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6 16h32" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+      </svg>
+      <h3>A Single Source of Truth</h3>
+      <p>Design records, build progress, inspection data, and engineering decisions — unified in one continuously updated intelligence layer that every stakeholder in the program can trust.</p>
+    </div>
+    <div class="pillar fade-up" style="transition-delay:0.2s">
+      <svg class="pillar-icon" viewBox="0 0 44 44" fill="none">
+        <path d="M10 34L22 10l12 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 26h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="34" cy="14" r="5" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M32 14h4M34 12v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <h3>Knowledge That Compounds</h3>
+      <p>Every hull teaches the next. Alpha Yard builds institutional memory across a program series, so your team gets smarter — and faster — with each successive vessel.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <h2 class="fade-up">Ready to see<br><em>ground truth?</em></h2>
+  <p class="fade-up" style="transition-delay:0.1s">Book a private briefing to see how Alpha Yard works and what it means for your program.</p>
+  <a class="hero-cta fade-up" style="transition-delay:0.2s; text-decoration:none;" href="mailto:uri@alphayard.ai">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Book a Demo
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="images/logo.png" alt="Alpha Yard">
+  <p>© 2026 Alpha Yard. All rights reserved.</p>
+</footer>
+
+<script>
+  document.body.classList.add('js-loaded');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  setTimeout(() => {
+    document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+  }, 1000);
+</script>
+
+</body>
+</html>
